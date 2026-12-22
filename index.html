@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LT LEGIT TYPER: Enter the Cyber Grid</title>
+<meta name="claude:search" content="LT LEGIT TYPER is a cyberpunk typing practice site. Pick a timed test, a cyber mission, hacker terminal, neon race or the daily challenge, then track WPM, accuracy, XP, ranks and a typing DNA profile. Dark neon terminal look, similar to Monkeytype with a sci-fi game skin. Switchable themes: Cyber, Gaming, Barbie pink and Old Typewriter. Paste your own custom text to practice, with an untimed option.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=JetBrains+Mono:wght@400;600&family=Fredoka:wght@500;700&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="app">
+<header>
+<a class="logo" href="#home">LT <b>LEGIT TYPER</b></a>
+<nav aria-label="Main">
+<a href="#home" data-v="home">Home</a><a href="#practice" data-v="practice">Practice</a><a href="#challenges" data-v="challenges">Challenges</a><a href="#records" data-v="records">My Records</a><a href="#profile" data-v="profile">Profile</a>
+</nav>
+<div class="hr"><select class="btn sm" id="theme" aria-label="Theme"></select><button class="btn sm" id="mute" aria-pressed="false">Sound on</button></div>
+</header>
+<main>
+<section id="v-home" class="view">
+<div class="hero"><h1>LT LEGIT TYPER</h1><div class="sub">Enter the Cyber Grid</div>
+<p class="tag">Upgrade Your Fingers. Rewrite Your Limits.</p>
+<button class="btn pri" id="go" style="min-height:56px;padding:0 44px;font-size:15px">START TYPING</button></div>
+<div class="grid" aria-label="Your live statistics">
+<div class="tile"><b id="h1">0</b><small>Total sessions</small></div>
+<div class="tile"><b id="h2">&ndash;</b><small>Average WPM</small></div>
+<div class="tile"><b id="h3">&ndash;</b><small>Average accuracy</small></div>
+<div class="tile"><b id="h4">Rookie</b><small>Current rank</small></div></div>
+<p class="hint" style="text-align:center;margin-top:18px">Guest mode: progress is saved in this browser only.</p>
+</section>
+
+<section id="v-practice" class="view" hidden>
+<div class="card">
+<div class="bar"><div class="mt" id="mt"></div>
+<div id="chips"><span class="grp" role="group" aria-label="Duration"><button class="chip" data-t="15">15s</button><button class="chip" data-t="30">30s</button><button class="chip" data-t="60">60s</button><button class="chip" data-t="120">120s</button><button class="chip" data-t="0" aria-label="No time limit">∞</button></span>
+<span class="grp" role="group" aria-label="Text type"><button class="chip" data-k="words">Words</button><button class="chip" data-k="para">Paragraphs</button><button class="chip" data-k="custom">Custom</button></span></div></div>
+<div id="arena">
+<div class="hud"><div><small>Time</small><b id="tm">60</b></div><div><small>WPM</small><b id="wp">0</b></div><div><small>Accuracy</small><b id="ac">100%</b></div></div>
+<div class="pg" role="progressbar" aria-label="Progress"><i id="pb"></i></div>
+<div id="track" hidden><div class="lane"><small>RIVAL</small><div class="car r" id="rv"></div></div><div class="lane"><small>YOU</small><div class="car" id="me"></div></div></div>
+<div id="text" class="txt"></div>
+<p class="hint" id="hint">Click the text or just start typing. Esc restarts.</p>
+<input id="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Typing input">
+</div>
+<div id="cust" hidden><h2>Custom paragraph</h2><small style="margin-bottom:8px">Paste or write any text, 10 to 3000 characters. Line breaks become spaces and curly quotes become plain ones. Use the ∞ time option to type it all without a timer.</small><label for="ct" class="sr">Custom text</label><textarea id="ct" rows="7" maxlength="6000" spellcheck="false"></textarea><small id="cc" style="margin:6px 0 12px"></small><div class="acts"><button class="btn pri" id="cs">START TYPING</button><button class="btn" id="cx">CANCEL</button></div></div>
+<div id="res" hidden></div>
+</div>
+</section>
+
+<section id="v-challenges" class="view" hidden>
+<div class="two">
+<div class="card"><h2>Cyber Missions</h2><small style="margin-bottom:8px">Clear each mission to earn XP and unlock the next one.</small><ul class="l" id="mis"></ul></div>
+<div>
+<div class="card"><h2>Daily Cyber Challenge</h2><p>Same text for everyone today, new one tomorrow.</p><small id="dstat" style="margin-bottom:10px"></small><button class="btn" id="bd">START DAILY</button></div>
+<div class="card"><h2>Hacker Mode</h2><p>Type terminal commands exactly. Finish all 24 before 60 seconds run out.</p><button class="btn" id="bh">ENTER TERMINAL</button></div>
+<div class="card"><h2>Neon Race</h2><p>Every correct key pushes your ship forward. Beat the rival, which runs near your average speed.</p><button class="btn" id="br">START RACE</button></div>
+</div></div>
+</section>
+
+<section id="v-records" class="view" hidden>
+<div class="card"><h2>My Records</h2><small style="margin-bottom:10px">Your ten fastest runs, saved in this browser.</small><div id="lb" style="overflow-x:auto"></div></div>
+</section>
+
+<section id="v-profile" class="view" hidden>
+<div class="card"><h2>Operator Dashboard</h2>
+<div class="grid" id="pt"></div>
+<div style="margin-top:14px"><small id="rk"></small><div class="pg" style="margin-top:6px"><i id="rb"></i></div></div></div>
+<div class="two">
+<div class="card"><h3>WPM over your last 30 runs</h3><canvas class="ch" id="c1"></canvas></div>
+<div class="card"><h3>Typing DNA</h3><canvas class="ch" id="c2"></canvas><div id="dna"></div></div>
+</div>
+<div class="two">
+<div class="card"><h3>Practice history</h3><div id="hist" style="overflow-x:auto"></div></div>
+<div><div class="card"><h3>Cyber ranks</h3><ul class="l lad" id="lad"></ul></div>
+<div class="card"><h3>Settings</h3>
+<label class="sw"><input type="checkbox" id="s1"> Typing sounds (change with theme)</label>
+<label class="sw"><input type="checkbox" id="s2"> Interface sounds</label>
+<label class="sw"><input type="checkbox" id="s3"> Stop on wrong letter (fix it before moving on)</label>
+<button class="btn sm" id="wipe" style="margin-top:8px">Erase all progress</button></div></div>
+</div>
+</section>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
